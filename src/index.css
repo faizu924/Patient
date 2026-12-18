@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.bloom-bg-gradient {
+  background: radial-gradient(circle at 12% 10%, rgba(15, 123, 120, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(15, 123, 120, 0.12) 0%, transparent 45%),
+    linear-gradient(135deg, #f0f9f8 0%, #f8fbfb 50%, #eef7f6 100%);
+}
