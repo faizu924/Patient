@@ -379,17 +379,6 @@ export default function PatientDashboardPage({
                       type="button"
                       onClick={() => {
                         closeAllMenus();
-                        onNewRegistration();
-                      }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 font-medium"
-                    >
-                      <UserPlus className="w-3.5 h-3.5 text-bloom-teal" />
-                      <span>New Patient Registration</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeAllMenus();
                         onLogout();
                       }}
                       className="w-full flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-rose-50 text-rose-600 font-medium"
