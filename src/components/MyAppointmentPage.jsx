@@ -18,7 +18,7 @@ import {
 import BookAppointmentPage from './BookAppointmentPage';
 import { formatDisplayDate, getUpcomingDateOptions } from '../utils/dates';
 
-const APPOINTMENTS_KEY = 'bloomlife_appointments_v2';
+const APPOINTMENTS_KEY = 'bloomlife_appointments_v3';
 
 function buildDefaultAppointments() {
   const today = formatDisplayDate(0);
@@ -39,6 +39,36 @@ function buildDefaultAppointments() {
       hospital: 'City Hospital',
       visitType: 'OPD – In Person',
       status: 'Confirmed',
+    },
+    {
+      id: 'APT-2026-0004',
+      initials: 'KS',
+      doctor: 'Dr. Kavitha Subramanian',
+      specialty: 'Gynaecologist',
+      department: 'Gynaecology',
+      date: today.date,
+      day: today.day,
+      time: '11:30 AM',
+      timeRange: '11:30 AM – 12:00 PM',
+      room: 'Room 302, Women Care Wing',
+      hospital: 'City Hospital',
+      visitType: 'OPD – In Person',
+      status: 'Confirmed',
+    },
+    {
+      id: 'APT-2026-0005',
+      initials: 'PR',
+      doctor: 'Dr. Priya Rajendran',
+      specialty: 'Gynaecologist',
+      department: 'Gynaecology',
+      date: pastCompleted.date,
+      day: pastCompleted.day,
+      time: '03:00 PM',
+      timeRange: '03:00 PM – 03:30 PM',
+      room: 'Room 305, Women Care Wing',
+      hospital: 'City Hospital',
+      visitType: 'OPD – In Person',
+      status: 'Completed',
     },
     {
       id: 'APT-2026-0002',
@@ -179,6 +209,12 @@ export default function MyAppointmentPage({ patient, onNavigatePath }) {
       Upcoming: appointments.filter((a) => a.status === 'Confirmed').length,
       Completed: appointments.filter((a) => a.status === 'Completed').length,
       Cancelled: appointments.filter((a) => a.status === 'Cancelled').length,
+      Gynaecology: Math.min(
+        2,
+        appointments.filter(
+          (a) => (a.department || '').toLowerCase() === 'gynaecology'
+        ).length
+      ),
     }),
     [appointments]
   );
@@ -187,6 +223,11 @@ export default function MyAppointmentPage({ patient, onNavigatePath }) {
     if (historyFilter === 'All') return appointments;
     if (historyFilter === 'Upcoming') {
       return appointments.filter((a) => a.status === 'Confirmed');
+    }
+    if (historyFilter === 'Gynaecology') {
+      return appointments
+        .filter((a) => (a.department || '').toLowerCase() === 'gynaecology')
+        .slice(0, 2);
     }
     return appointments.filter((a) => a.status === historyFilter);
   }, [appointments, historyFilter]);
@@ -344,18 +385,6 @@ export default function MyAppointmentPage({ patient, onNavigatePath }) {
           <span>Book Appointment</span>
         </button>
       </section>
-
-      {toast && (
-        <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs text-emerald-800 font-medium">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>{toast}</span>
-          </div>
-          <button type="button" onClick={() => setToast('')}>
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
 
       {/* Current Appointment Summary Bar */}
       {currentAppointment && (
@@ -707,6 +736,7 @@ export default function MyAppointmentPage({ patient, onNavigatePath }) {
               { id: 'Upcoming', label: `Upcoming (${counts.Upcoming})` },
               { id: 'Completed', label: `Completed (${counts.Completed})` },
               { id: 'Cancelled', label: `Cancelled (${counts.Cancelled})` },
+              { id: 'Gynaecology', label: `Gynaecology (${counts.Gynaecology})` },
             ].map((tab) => (
               <button
                 key={tab.id}

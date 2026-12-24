@@ -188,7 +188,7 @@ export default function PatientDeskPage({
       name:
         `${form.firstName} ${form.lastName}`.trim() ||
         accountInfo?.fullName ||
-        'Sample Patient',
+        'Ananya Sharma',
       firstName: form.firstName,
       lastName: form.lastName,
       gender: form.gender || 'Not specified',
